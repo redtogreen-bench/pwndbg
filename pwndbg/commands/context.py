@@ -914,7 +914,7 @@ def context_threads(with_banner=True, target=sys.stdout, width=None):
         line = (
             f" {selected} {thread.global_num}\t"
             f'"{pwndbg.color.cyan(name)}" '
-            f'{" " * padding}'
+            f"{' ' * padding}"
             f"{status}: "
         )
 

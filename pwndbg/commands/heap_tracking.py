@@ -1,3 +1,5 @@
+from __future__ import annotations
+
 import argparse
 
 import pwndbg.chain
@@ -41,7 +43,9 @@ def disable_tracker() -> None:
     pwndbg.gdblib.heap_tracking.uninstall()
 
 
-parser = argparse.ArgumentParser(description="Toggles whether possible UAF conditions will pause execution.")
+parser = argparse.ArgumentParser(
+    description="Toggles whether possible UAF conditions will pause execution."
+)
 
 
 @pwndbg.commands.ArgparsedCommand(parser, command_name="toggle-heap-tracker-break")

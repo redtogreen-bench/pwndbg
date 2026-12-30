@@ -165,13 +165,11 @@ def mmap(addr, length, prot=7, flags=0x22, fd=-1, offset=0, quiet=False, force=F
         addr = int(addr)
         if addr != aligned_addr and not quiet:
             print(
-                message.warn(
-                    f"""\
+                message.warn(f"""\
 Address {addr:#x} is not properly aligned. Calling mmap with MAP_FIXED and an
 unaligned address is likely to fail. Consider using the address {aligned_addr:#x}
 instead.\
-"""
-                )
+""")
             )
 
         # Collision checking can get expensive for some combinations of number
@@ -203,21 +201,17 @@ instead.\
             if len(collisions) > 0:
                 m = message.error
                 print(
-                    m(
-                        f"""\
+                    m(f"""\
 Trying to mmap with MAP_FIXED for an address range that collides with {len(collisions)}
-existing range{'s' if len(collisions) > 1 else ''}:\
-"""
-                    )
+existing range{"s" if len(collisions) > 1 else ""}:\
+""")
                 )
                 for c in collisions:
                     print(m(f"    {c}"))
                 print(
-                    m(
-                        """
+                    m("""
 This operation is destructive and will delete all of the listed mappings.\
-"""
-                    )
+""")
                 )
                 print(
                     m(
@@ -231,13 +225,11 @@ wish to proceed."
         # Highlight to the user that the address they've specified is likely to
         # be changed by the kernel.
         print(
-            message.warn(
-                f"""\
+            message.warn(f"""\
 Address {addr:#x} is not properly aligned. It is likely to be changed to an
 aligned address by the kernel automatically. If this is not desired, consider
 using the address {aligned_addr:#x} instead.\
-"""
-            )
+""")
         )
 
     pointer = pwndbg.gdblib.shellcode.exec_syscall(

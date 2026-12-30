@@ -2,12 +2,17 @@
 # Original file copied from https://github.com/3noch/nix-bundle-exe
 # But it was modified/patched for pwndbg usecase!
 
+from __future__ import annotations
+
+import os
+import subprocess
+
 # Prints resolved paths to needed libraries for an ELF executable.
 # ldd also does this, but it segfaults in some odd scenarios so we avoid it.
 import sys
-import os
-import subprocess
-from typing import Any, Iterable, List
+from typing import Any
+from typing import Iterable
+from typing import List
 
 
 def eprint(msg: Any):
@@ -41,12 +46,15 @@ def get_needed(exe: str) -> Iterable[str]:
 
 def resolve_paths(needed: Iterable[str], rpaths: List[str]) -> Iterable[str]:
     existing_paths = lambda lib, paths: (
-        abs_path for path in paths for abs_path in [os.path.join(path, lib)]
+        abs_path
+        for path in paths
+        for abs_path in [os.path.join(path, lib)]
         if os.path.exists(abs_path)
     )
     return (
         found if found is not None else eprint("Warning: can't find {} in {}".format(lib, rpaths))
-        for lib in needed for found in [next(existing_paths(lib, rpaths), None)]
+        for lib in needed
+        for found in [next(existing_paths(lib, rpaths), None)]
     )
 
 

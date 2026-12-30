@@ -42,7 +42,7 @@ def rop(grep, argument) -> None:
             print("Could not run ROPgadget.  Please ensure it's installed and in $PATH.")
             return
 
-        (stdout, stderr) = io.communicate()
+        stdout, stderr = io.communicate()
 
         stdout = stdout.decode("latin-1")
 

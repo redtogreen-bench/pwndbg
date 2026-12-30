@@ -40,7 +40,8 @@ from pwndbg.gdblib import prompt
 
 prompt.set_prompt()
 
-pre_commands = """
+pre_commands = (
+    """
 set confirm off
 set verbose off
 set pagination off
@@ -55,8 +56,8 @@ handle SIGALRM nostop print nopass
 handle SIGBUS  stop   print nopass
 handle SIGPIPE nostop print nopass
 handle SIGSEGV stop   print nopass
-""".strip() % (
-    pwndbg.ui.get_window_size()[1]
+""".strip()
+    % (pwndbg.ui.get_window_size()[1])
 )
 
 # See https://github.com/pwndbg/pwndbg/issues/808

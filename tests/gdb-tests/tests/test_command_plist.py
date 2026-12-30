@@ -23,8 +23,7 @@ def test_command_plist_flat_no_flags(start_binary):
     """
     startup(start_binary)
 
-    expected_out = re.compile(
-        """\
+    expected_out = re.compile("""\
 0[xX][0-9a-fA-F]+ <node_a>: {\\s*
   value = 0,\\s*
   next = 0[xX][0-9a-fA-F]+ <node_b>\\s*
@@ -36,8 +35,7 @@ def test_command_plist_flat_no_flags(start_binary):
 0[xX][0-9a-fA-F]+ <node_c>: {\\s*
   value = 2,\\s*
   next = 0x0\\s*
-}"""
-    )
+}""")
 
     result_str = gdb.execute("plist node_a next", to_string=True)
     assert expected_out.match(result_str) is not None
@@ -49,13 +47,11 @@ def test_command_plist_flat_field(start_binary):
     """
     startup(start_binary)
 
-    expected_out = re.compile(
-        """\
+    expected_out = re.compile("""\
 0[xX][0-9a-fA-F]+ <node_a>: 0\\s*
 0[xX][0-9a-fA-F]+ <node_b>: 1\\s*
 0[xX][0-9a-fA-F]+ <node_c>: 2\\s*
-"""
-    )
+""")
 
     result_str = gdb.execute("plist node_a next -f value", to_string=True)
     assert expected_out.match(result_str) is not None
@@ -68,8 +64,7 @@ def test_command_plist_flat_sentinel(start_binary):
     startup(start_binary)
 
     sentinel = int(gdb.lookup_symbol("node_c")[0].value().address)
-    expected_out = re.compile(
-        """\
+    expected_out = re.compile("""\
 0[xX][0-9a-fA-F]+ <node_a>: {\\s*
   value = 0,\\s*
   next = 0[xX][0-9a-fA-F]+ <node_b>\\s*
@@ -77,8 +72,7 @@ def test_command_plist_flat_sentinel(start_binary):
 0[xX][0-9a-fA-F]+ <node_b>: {\\s*
   value = 1,\\s*
   next = 0[xX][0-9a-fA-F]+ <node_c>\\s*
-}"""
-    )
+}""")
 
     result_str = gdb.execute(f"plist node_a next -s {sentinel}", to_string=True)
     assert expected_out.match(result_str) is not None
@@ -90,8 +84,7 @@ def test_command_plist_nested_direct(start_binary):
     """
     startup(start_binary)
 
-    expected_out = re.compile(
-        """\
+    expected_out = re.compile("""\
 0[xX][0-9a-fA-F]+ <inner_b_node_a>: {\\s*
   value = 0,\\s*
   inner = {\\s*
@@ -109,8 +102,7 @@ def test_command_plist_nested_direct(start_binary):
   inner = {\\s*
     next = 0x0\\s*
   }\\s*
-}"""
-    )
+}""")
 
     result_str = gdb.execute("plist inner_b_node_a -i inner next", to_string=True)
     assert expected_out.match(result_str) is not None
@@ -122,8 +114,7 @@ def test_command_plist_nested_indirect(start_binary):
     """
     startup(start_binary)
 
-    expected_out = re.compile(
-        """\
+    expected_out = re.compile("""\
 0[xX][0-9a-fA-F]+ <inner_a_node_a>: {\\s*
   value = 0,\\s*
   inner = {\\s*
@@ -141,8 +132,7 @@ def test_command_plist_nested_indirect(start_binary):
   inner = {\\s*
     next = 0x0\\s*
   }\\s*
-}"""
-    )
+}""")
 
     result_str = gdb.execute("plist inner_a_node_a -i inner next", to_string=True)
     assert expected_out.match(result_str) is not None

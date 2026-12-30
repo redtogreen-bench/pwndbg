@@ -13,7 +13,7 @@ pwndbg.profiling.profiler.start()
 for i in range(500):
     gdb.execute("pi pwndbg.commands.context.context()", to_string=True)
     clear_caches()
-pwndbg.profiling.profiler.stop('profile.prof')
+pwndbg.profiling.profiler.stop("profile.prof")
 ```
 
 Benchmark 2 code:
@@ -21,7 +21,7 @@ Benchmark 2 code:
 pwndbg.profiling.profiler.start()
 for i in range(500):
     gdb.execute("pi pwndbg.commands.context.context()", to_string=True)
-pwndbg.profiling.profiler.stop('profile.prof')
+pwndbg.profiling.profiler.stop("profile.prof")
 ```
 
 Timing stats for those benchmarks:

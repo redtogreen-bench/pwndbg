@@ -26,9 +26,9 @@ DEBUG_MARSHALLING = False
 
 
 def create_marshaller(use_format=None, just_to_str=False):
-    assert (
-        use_format or just_to_str
-    ), "Either pass format to use or make it converting the value to str."
+    assert use_format or just_to_str, (
+        "Either pass format to use or make it converting the value to str."
+    )
 
     def wrapper(_marshaller, value, appender):
         if use_format:

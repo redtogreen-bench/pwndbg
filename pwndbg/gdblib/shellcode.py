@@ -88,7 +88,7 @@ def exec_shellcode(blob, restore_context=True, capture=None):
     pwndbg.gdblib.memory.write(starting_address, blob)
 
     # Execute.
-    bp = gdb.Breakpoint(f"*{starting_address+len(blob):#x}", internal=True, temporary=True)
+    bp = gdb.Breakpoint(f"*{starting_address + len(blob):#x}", internal=True, temporary=True)
     gdb.execute("continue")
 
     # Give the caller a chance to collect information from the environment

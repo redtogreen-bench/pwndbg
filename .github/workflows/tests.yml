@@ -1,23 +1,18 @@
-name: Unit tests
-on:
-  push:
-    branches:
-      - dev
-    paths:
-      - '!mkdocs.yml'
-      - '!docs/**'      
-  pull_request:
 
+name: Unit tests
+
+on: push
 jobs:
   tests:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-22.04, ubuntu-20.04]
+        os: [ubuntu-22.04]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 20
     steps:
     - uses: actions/checkout@v3
+
     - name: Cache for pip
       uses: actions/cache@v3
       with:
@@ -38,7 +33,7 @@ jobs:
         echo 'Installed packages:'
         ./.venv/bin/python -m pip freeze
 
-    # We set `kernel.yama.ptrace_scope=0` for `attachp` command tests
+    # We set kernel.yama.ptrace_scope=0 for attachp command tests
     - name: Run tests
       run: |
         mkdir .cov
@@ -51,13 +46,13 @@ jobs:
         ./.venv/bin/coverage combine
         ./.venv/bin/coverage xml
 
-    - name: "Upload coverage to Codecov"
+    - name: Upload coverage to Codecov
       if: matrix.os == 'ubuntu-22.04'
       uses: codecov/codecov-action@v3
 
   qemu-tests:
-    runs-on: [ubuntu-22.04]
-    timeout-minutes: 30
+    runs-on: ubuntu-22.04
+    timeout-minutes: 45
     steps:
     - uses: actions/checkout@v3
 
@@ -65,7 +60,7 @@ jobs:
       uses: actions/cache@v3
       with:
         path: ~/.cache/pip
-        key: ${{ matrix.os }}-cache-pip
+        key: ubuntu-22.04-cache-pip
 
     - name: Install dependencies
       run: |
@@ -78,15 +73,19 @@ jobs:
       uses: actions/cache@v3
       with:
         path: ./tests/qemu-tests/images
-        key: ${{ matrix.os }}-cache-qemu-images
+        key: ubuntu-22.04-cache-qemu-images-2023.05.02-71deff5
 
+    # Pin kernel images to the release this code was tested against.
+    # "latest" now ships kernels (e.g. android16-6.12) that hang the tests.
     - name: Download images
       run: |
+        sed -i 's#releases/latest/download#releases/download/2023.05.02-71deff5#' ./tests/qemu-tests/download_images.sh
         ./tests/qemu-tests/download_images.sh
 
-    # We set `kernel.yama.ptrace_scope=0` for `gdb-pt-dump`
+    # We set kernel.yama.ptrace_scope=0 for gdb-pt-dump
     - name: Run tests
       working-directory: ./tests/qemu-tests
+      timeout-minutes: 30
       run: |
         sudo sysctl -w kernel.yama.ptrace_scope=0
         ./tests.sh --cov

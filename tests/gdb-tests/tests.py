@@ -19,7 +19,7 @@ def ensureZigPath():
         # If ZIGPATH is not set, set it to $pwd/.zig
         # In Docker environment this should by default be set to /opt/zig
         os.environ["ZIGPATH"] = os.path.join(ROOT_DIR, ".zig")
-    print(f'ZIGPATH set to {os.environ["ZIGPATH"]}')
+    print(f"ZIGPATH set to {os.environ['ZIGPATH']}")
 
 
 def makeBinaries():
@@ -89,7 +89,7 @@ def run_tests_and_print_stats(tests_list: list[str], args: argparse.Namespace):
 
     def handle_parallel_test_result(test_result: Tuple[CompletedProcess[str], str]):
         test_results.append(test_result)
-        (process, _) = test_result
+        process, _ = test_result
         content = process.stdout
 
         # Extract the test name and result using regex
@@ -98,7 +98,7 @@ def run_tests_and_print_stats(tests_list: list[str], args: argparse.Namespace):
             r"(\x1b\[3.m(PASSED|FAILED|SKIPPED|XPASS|XFAIL)\x1b\[0m)", content, re.MULTILINE
         )[0]
 
-        (_, testname) = testname.split("::")
+        _, testname = testname.split("::")
         print(f"{testname:<70} {result}")
 
         # Only show the output of failed tests unless the verbose flag was used
